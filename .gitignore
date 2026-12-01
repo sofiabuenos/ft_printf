@@ -1,0 +1,13 @@
+# build products
+*.o
+*.a
+*.gch
+*.pch
+
+# test binaries and debug folders
+a.out
+*.dSYM/
+
+# editor and OS
+.vscode/
+.DS_Store
