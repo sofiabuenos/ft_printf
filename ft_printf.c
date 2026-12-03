@@ -6,7 +6,7 @@
 /*   By: sobueno <sobueno@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:58:41 by sobueno           #+#    #+#             */
-/*   Updated: 2026/11/30 15:34:12 by sobueno          ###   ########.fr       */
+/*   Updated: 2026/12/03 10:36:11 by sobueno          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,8 @@ static const t_entry handlers[] = {
 	{'i', ft_print_int},
 	{'u', ft_print_uint},
 	{'x', ft_print_uint},
-	{'X', ft_print_uint}
+	{'X', ft_print_uint},
+	{'%', ft_print_char}
 };
 
 static int	ft_dispatch(va_list *ap, char spec)
@@ -39,7 +40,7 @@ static int	ft_dispatch(va_list *ap, char spec)
 		}
 		i++;
 	}
-	return (write(1, &spec, 1)); // ver como funciona na escola. testar "ola%" e "ola%y"
+	return (1);
 }
 
 int	ft_printf(const char *format, ...)
@@ -63,9 +64,3 @@ int	ft_printf(const char *format, ...)
 	va_end(ap);
 	return (count);
 }
-
-//int	main(void)
-//{
-//	ft_printf("ola%");
-//	//printf("ola%");
-//}

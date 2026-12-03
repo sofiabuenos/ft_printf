@@ -6,7 +6,7 @@
 /*   By: sobueno <sobueno@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 15:40:08 by sobueno           #+#    #+#             */
-/*   Updated: 2026/11/30 15:40:08 by sobueno          ###   ########.fr       */
+/*   Updated: 2026/12/03 10:22:29 by sobueno          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,8 @@ int	ft_print_char(va_list *ap, char spec)
 {
 	unsigned char	c;
 
-	(void)spec;
+	if (spec == '%')
+		return (write(1, "%", 1));
 	c = va_arg(*ap, int);
 	return (write(1, &c, 1));
 }
