@@ -6,7 +6,7 @@
 /*   By: sobueno <sobueno@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 15:40:08 by sobueno           #+#    #+#             */
-/*   Updated: 2026/11/30 15:48:18 by sobueno          ###   ########.fr       */
+/*   Updated: 2026/12/07 13:07:14 by sobueno          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,9 +43,14 @@ int	ft_print_uint(va_list *ap, char spec)
 
 int	ft_print_ptr(va_list *ap, char spec)
 {
+	void	*p;
+
 	(void)spec;
+	p = va_arg(*ap, void *);
+	if (!p)
+		return (write(1, "(nil)", 5));
 	write(1, "0x", 2);
-	return (ft_putunbr_base((unsigned long)va_arg(*ap, void *),
+	return (ft_putunbr_base((unsigned long)p,
 			BASE_HEX_LOW) + 2);
 }
 
