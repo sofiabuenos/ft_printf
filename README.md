@@ -183,7 +183,7 @@ The dispatcher walks the table, finds the entry whose `spec` matches the letter,
 - The decision "which letter does what" is **data**, easy to read in one block, instead of logic spread over many branches.
 - Two letters can share a handler (`d` and `i`; `u`, `x` and `X`), with no duplication.
 
-**How the end of the table is found.** The table is a `static const` array, local to `ft_printf.c`, and its length is computed with `sizeof(table) / sizeof(table[0])` (the total size divided by the size of one entry). There is no extra "end" entry to maintain, so the loop can never read past the last box.
+**How the end of the table is found.** The table is a `static const` array called `g_handlers`, local to `ft_printf.c`, and its length is computed with `sizeof(table) / sizeof(table[0])` (the total size divided by the size of one entry). There is no extra "end" entry to maintain, so the loop can never read past the last box.
 
 **Why every handler has the same signature.** A function pointer has a fixed type, so all the functions in the table must be `int f(va_list *, char)`: they receive the argument list and the specifier, and return the number of characters written. Handlers that do not need the specifier ignore it on purpose.
 
@@ -228,7 +228,7 @@ Each call has its **own** count, and each digit is written, and counted, by exac
 
 - **Only `write` and the `stdarg` macros** are used (`va_start`, `va_arg`, `va_end`); `malloc` and `free` appear only inside libft, and ft_printf itself never allocates, so there is nothing to leak.
 - **libft is used**, but only for `ft_strlen`. Its sources and its Makefile are copied into `libft/`, as the subject requires, and the project Makefile builds it through **libft's own Makefile**.
-- **No global variables.** The handler table is `static const`, and the dispatcher is a `static` function, so neither is visible outside `ft_printf.c`.
+- **One file-scope variable, read-only.** The handler table `g_handlers` lives outside any function (the Norm names such variables with `g_`), but it is `static const`: invisible outside `ft_printf.c` and never modified. The dispatcher is a `static` function too.
 - **The handlers never copy the `va_list`**: they receive a pointer to the original.
 - **The Makefile never relinks.** The libft rule is attached to a target that always runs (`lib-check`, listed in `.PHONY`), so libft decides by itself whether something changed. `libftprintf.a` is only archived again when libft's archive or an object of this project is newer. After building libft, its objects are extracted with `ar x` into a `libft_objs/` folder and archived together with the project's own, so the final library is self-contained. `clean` removes that folder too, so no stale object survives.
 - **Written to the 42 Norm** (`norminette`): at most 25 lines per function, at most 5 functions per file, no comments inside function bodies.

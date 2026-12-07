@@ -6,22 +6,22 @@
 /*   By: sobueno <sobueno@student.42porto.com>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 14:58:41 by sobueno           #+#    #+#             */
-/*   Updated: 2026/12/03 10:36:11 by sobueno          ###   ########.fr       */
+/*   Updated: 2026/12/03 10:58:09 by sobueno          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-static const t_entry handlers[] = {
-	{'c', ft_print_char},
-	{'s', ft_print_str},
-	{'p', ft_print_ptr},
-	{'d', ft_print_int},
-	{'i', ft_print_int},
-	{'u', ft_print_uint},
-	{'x', ft_print_uint},
-	{'X', ft_print_uint},
-	{'%', ft_print_char}
+static const t_entry	g_handlers[] = {
+{'c', ft_print_char},
+{'s', ft_print_str},
+{'p', ft_print_ptr},
+{'d', ft_print_int},
+{'i', ft_print_int},
+{'u', ft_print_uint},
+{'x', ft_print_uint},
+{'X', ft_print_uint},
+{'%', ft_print_char}
 };
 
 static int	ft_dispatch(va_list *ap, char spec)
@@ -31,11 +31,11 @@ static int	ft_dispatch(va_list *ap, char spec)
 
 	i = 0;
 	count = 0;
-	while (i < sizeof(handlers) / sizeof(handlers[0]))
+	while (i < sizeof(g_handlers) / sizeof(g_handlers[0]))
 	{
-		if (handlers[i].spec == spec)
+		if (g_handlers[i].spec == spec)
 		{
-			count = handlers[i].handler(ap, spec);
+			count = g_handlers[i].handler(ap, spec);
 			return (count);
 		}
 		i++;

@@ -46,7 +46,7 @@ int	ft_print_ptr(va_list *ap, char spec)
 	(void)spec;
 	write(1, "0x", 2);
 	return (ft_putunbr_base((unsigned long)va_arg(*ap, void *),
-		BASE_HEX_LOW) + 2);
+			BASE_HEX_LOW) + 2);
 }
 
 int	ft_putunbr_base(unsigned long nb, char *base)
